@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: mit-translate-web
+    env: docker
+    region: singapore
+    plan: free # Change to starter/standard for production
+    dockerContext: .
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
